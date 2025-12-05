@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somos mais de 35 milhões</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #111;
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        header {
+            background-color: #000;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+        }
+        
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 2.4rem;
+            font-weight: bold;
+        }
+        
+        .logo img {
+            width: 75px;
+            margin-right: 15px;
+            animation: brilhoEscudo 4s infinite alternate;
+        }
+        
+        @keyframes brilhoEscudo {
+            0% { filter: brightness(1); }
+            100% { filter: brightness(1.8) drop-shadow(0 0 20px #fff); }
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 40px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover { color: #aaa; }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.88)), url('https://images.unsplash.com/photo-1624127489438-0c1e3e232d3d?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        .hero-content h1 {
+            font-size: 6rem;
+            animation: digitando 4s steps(30) forwards, fadeIn 2s;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 5px solid #fff;
+        }
+        
+        @keyframes digitando {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .contador {
+            font-size: 5.5rem;
+            font-weight: bold;
+            margin: 40px 0;
+            animation: pulso 2.5s infinite;
+        }
+        
+        @keyframes pulso {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+        
+        section {
+            padding: 120px 20px;
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1.2s ease-out;
+        }
+        
+        section.animar {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        h2 {
+            text-align: center;
+            font-size: 3.8rem;
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease-out 0.4s;
+        }
+        
+        h2.animar { opacity: 1; transform: translateY(0); }
+        
+        .torcida-grid, .historia-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+        }
+        
+        .card {
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: all 0.6s ease;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        
+        .card:nth-child(1) { transition-delay: 0.2s; }
+        .card:nth-child(2) { transition-delay: 0.4s; }
+        .card:nth-child(3) { transition-delay: 0.6s; }
+        
+        .card.animar {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .card:hover {
+            transform: translateY(-25px) scale(1.06);
+            box-shadow: 0 25px 50px rgba(255,255,255,0.25);
+        }
+        
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: transform 0.8s;
+        }
+        
+        .card:hover img { transform: scale(1.12); }
+        
+        .form-section {
+            background: linear-gradient(135deg, #000, #222);
+            border-radius: 20px;
+            padding: 80px 60px;
+            max-width: 800px;
+            margin: 0 auto 100px auto;
+            text-align: center;
+        }
+        
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        input {
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+        }
+        
+        button {
+            background: #fff;
+            color: #000;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            animation: pulsarBotao 2s infinite;
+        }
+        
+        @keyframes pulsarBotao {
+            0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.7); }
+            70% { box-shadow: 0 0 0 25px rgba(255,255,255,0); }
+            100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+        }
+        
+        button:hover {
+            transform: scale(1.18);
+            box-shadow: 0 0 40px #fff;
+        }
+        
+        .mensagem {
+            margin-top: 30px;
+            font-size: 1.7rem;
+            font-weight: bold;
+            min-height: 80px;
+        }
+        
+        footer {
+            background-color: #000;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3.8rem; }
+            .contador { font-size: 3.5rem; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/89/Sport_Club_Corinthians_Paulista_logo.svg" alt="Escudo Corinthians">
+                <span>CORINTHIANS</span>
+            </div>
+            <nav>
+                <a href="#home">Início</a>
+                <a href="#historia">História</a>
+                <a href="#torcida">Fiel Torcida</a>
+                <a href="#inscrever">Se Inscreva</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>SOMOS MAIS DE 35 MILHÕES</h1>
+            <div class="contador" id="contador">0</div>
+            <p>A maior torcida do Brasil que nunca abandona o Timão<br>Some-se a nós e faça o número crescer!</p>
+        </div>
+    </section>
+
+    <section id="historia">
+        <h2>Fundação do Timão</h2>
+        <div class="historia-grid">
+            <div class="card">
+                <img src="https://cdn.meutimao.com.br/_upload/historia/fatos-marcantes/a_fundacao_do_corinthians.jpg" alt="Fundadores do Corinthians em 1910">
+                <h3>1º de setembro de 1910</h3>
+                <p>Fundado por cinco operários do Bom Retiro — Alexandre Magnani, Antônio Pereira, Carlos Silva, Joaquim Ambrósio e Raphael Perrone — inspirados no Corinthian FC de Londres que estava em turnê pelo Brasil.</p>
+                <p>Nascia o Sport Club Corinthians Paulista: o clube do povo, para o povo, que se tornaria o maior fenômeno do futebol brasileiro.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="torcida">
+        <h2>A Torcida que Nunca Abandona</h2>
+        <div class="torcida-grid">
+            <div class="card">
+                <img src="https://static.corinthians.com.br/uploads/17436201004ea6a546c19499318091a9df40a13181.jpg" alt="Neo Química Arena lotada">
+                <h3>NEO QUÍMICA ARENA LOTADA</h3>
+                <p>A Fiel transforma qualquer jogo em uma festa inesquecível.</p>
+            </div>
+            <div class="card">
+                <img src="https://static.corinthians.com.br/uploads/1606923671c8cd63e1bf13c5016881652983fb615a.jpg" alt="Invasão Japão 2012">
+                <h3>INVASÃO NO JAPÃO - 2012</h3>
+                <p>Mais de 30 mil corintianos cruzaram o mundo para ver o Timão ser bicampeão mundial.</p>
+            </div>
+            <div class="card">
+                <img src="https://static.corinthians.com.br/uploads/1567173284dc40b7120e77741d191c0d2b82cea7be.jpg" alt="Fiel na chuva">
+                <h3>CHUVA, FRIO OU CALOR</h3>
+                <p>Nada para a maior torcida do planeta. O apoio é incondicional.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section" id="inscrever">
+        <h2>FAÇA PARTE DOS MAIS DE 35 MILHÕES</h2>
+        <p>Informe seus dados com CPF válido · Cada CPF só pode ser cadastrado uma vez.</p>
+        
+        <form id="form-torcida">
+            <input type="text" id="nome" placeholder="Seu nome completo" required>
+            <input type="text" id="cpf" placeholder="Seu CPF (somente números)" maxlength="14" required>
+            <input type="email" id="email" placeholder="Seu e-mail (opcional)">
+            <button type="submit">SOU FIEL!</button>
+        </form>
+        
+        <div class="mensagem" id="mensagem"></div>
+    </section>
+
+    <footer>
+        <p>Sport Club Corinthians Paulista • Fundado em 1º de setembro de 1910</p>
+    </footer>
+
+    <script>
+        // Animações ao scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animar');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('section, h2, .card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Máscara de CPF
+        document.getElementById('cpf').addEventListener('input', function (e) {
+            let v = e.target.value.replace(/\D/g, '');
+            v = v.replace(/(\d{3})(\d)/, '$1.$2');
+            v = v.replace(/(\d{3})(\d)/, '$1.$2');
+            v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+            e.target.value = v;
+        });
+
+        // Validação de CPF
+        function validarCPF(strCPF) {
+            strCPF = strCPF.replace(/\D/g, '');
+            if (strCPF.length !== 11 || /^(\d)\1+$/.test(strCPF)) return false;
+            let soma = 0;
+            for (let i = 0; i < 9; i++) soma += parseInt(strCPF.charAt(i)) * (10 - i);
+            let resto = (soma * 10) % 11;
+            if (resto == 10 || resto == 11) resto = 0;
+            if (resto != parseInt(strCPF.charAt(9))) return false;
+            soma = 0;
+            for (let i = 0; i < 10; i++) soma += parseInt(strCPF.charAt(i)) * (11 - i);
+            resto = (soma * 10) % 11;
+            if (resto == 10 || resto == 11) resto = 0;
+            if (resto != parseInt(strCPF.charAt(10))) return false;
+            return true;
+        }
+
+        // Contador com segurança
+        const contadorElement = document.getElementById('contador');
+        const mensagemElement = document.getElementById('mensagem');
+        const form = document.getElementById('form-torcida');
+
+        let totalTorcedores = localStorage.getItem('totalFiel2025') ? parseInt(localStorage.getItem('totalFiel2025')) : 0;
+        let inscritos = JSON.parse(localStorage.getItem('inscritosFiel') || '[]');
+
+        function atualizarContador() {
+            contadorElement.textContent = totalTorcedores.toLocaleString('pt-BR');
+        }
+
+        function animarContador() {
+            let inicio = 0;
+            const fim = totalTorcedores;
+            const timer = setInterval(() => {
+                inicio += Math.ceil(fim / 70);
+                if (inicio > fim) inicio = fim;
+                contadorElement.textContent = inicio.toLocaleString('pt-BR');
+                if (inicio === fim) clearInterval(timer);
+            }, 30);
+        }
+
+        atualizarContador();
+        if (totalTorcedores > 0) animarContador();
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nome = document.getElementById('nome').value.trim();
+            let cpf = document.getElementById('cpf').value.trim();
+            cpf = cpf.replace(/\D/g, '');
+
+            if (nome === '' || cpf.length !== 11) {
+                mensagemElement.style.color = '#f66';
+                mensagemElement.textContent = 'Preencha nome e CPF completo!';
+                return;
+            }
+            
+            if (!validarCPF(cpf)) {
+                mensagemElement.style.color = '#f66';
+                mensagemElement.textContent = 'CPF inválido! Verifique os números.';
+                return;
+            }
+            
+            if (inscritos.includes(cpf)) {
+                mensagemElement.style.color = '#ff0';
+                mensagemElement.textContent = 'Este CPF já está cadastrado, fiel!';
+                return;
+            }
+
+            // Tudo certo → cadastra
+            inscritos.push(cpf);
+            localStorage.setItem('inscritosFiel', JSON.stringify(inscritos));
+            totalTorcedores++;
+            localStorage.setItem('totalFiel2025', totalTorcedores);
+            animarContador();
+            
+            mensagemElement.style.color = '#0f0';
+            mensagemElement.innerHTML = `${nome.toUpperCase()} <br>CPF ${document.getElementById('cpf').value} cadastrado!<br>AGORA SOMOS <strong>${totalTorcedores.toLocaleString('pt-BR')}</strong> FIÉIS!<br>VAI CORINTHIANS! ⚫⚪`;
+            
+            form.reset();
+            setTimeout(() => mensagemElement.innerHTML = '', 12000);
+        });
+    </script>
+</body>
+</html>
